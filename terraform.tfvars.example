@@ -1,0 +1,49 @@
+# Copy this file to terraform.tfvars and customize for your environment
+
+# Environment Configuration
+environment = "dev"  # dev, staging, or prod
+aws_region  = "us-east-1"
+
+# Project Information
+project_name = "multi-env-app"
+owner        = "DevOps Team"
+cost_center  = "Engineering"
+
+# Network Configuration
+vpc_cidr           = "10.0.0.0/16"
+enable_nat_gateway = true
+enable_vpn_gateway = false
+
+# Application Configuration
+instance_type    = "t3.micro"
+min_size        = 1
+max_size        = 3
+desired_capacity = 2
+key_name        = "dev-keypair"  # EC2 Key Pair name
+
+# Security Configuration
+waf_rate_limit = 2000  # Requests per 5 minutes
+
+# Monitoring Configuration
+enable_detailed_monitoring = false
+log_retention_days        = 30
+
+# Example values for different environments:
+#
+# Development:
+# - instance_type = "t3.micro"
+# - min_size = 1, max_size = 2, desired_capacity = 1
+# - waf_rate_limit = 1000
+# - log_retention_days = 7
+#
+# Staging:
+# - instance_type = "t3.small"
+# - min_size = 1, max_size = 3, desired_capacity = 2
+# - waf_rate_limit = 1500
+# - log_retention_days = 14
+#
+# Production:
+# - instance_type = "t3.medium"
+# - min_size = 2, max_size = 6, desired_capacity = 3
+# - waf_rate_limit = 2000
+# - log_retention_days = 90
